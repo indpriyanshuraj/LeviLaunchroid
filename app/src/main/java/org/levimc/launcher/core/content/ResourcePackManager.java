@@ -22,6 +22,9 @@ public class ResourcePackManager {
     private volatile File behaviorPacksDirectory;
     private volatile File skinPacksDirectory;
 
+    /** How far below a pack directory a pack may sit. */
+    private static final int MAX_PACK_DEPTH = 3;
+
     private static final class CachedPack {
         final long modified;
         final long length;
@@ -74,40 +77,57 @@ public class ResourcePackManager {
 
     private List<ResourcePackItem> getPacks(File directory, ResourcePackItem.PackType type) {
         List<ResourcePackItem> result = new ArrayList<>();
+        if (directory == null) return result;
         ConcurrentHashMap<String, CachedPack> cache = metadata;
-        File[] files = directory == null ? null : directory.listFiles();
-        if (files == null) return result;
         java.util.Set<String> live = new java.util.HashSet<>();
-        for (File file : files) {
-            if (!ContentFiles.visible(file) || !file.isDirectory()) continue;
-            live.add(file.getAbsolutePath());
-            ResourcePackItem cached = metadata(file, type, cache);
-            if (!cached.isValid()) continue;
-            cached.prepareDisplayStrings();
-            result.add(new ResourcePackItem(cached));
-        }
+        collectPacks(directory, type, cache, live, result, 0);
         prune(cache, directory, live);
         return result;
     }
 
+    /**
+     * Collects the packs under a directory, including packs kept one or more folders
+     * down. Minecraft loads a pack wherever its manifest sits, and an archive unpacked
+     * by hand usually ends up as a folder of its own name wrapping the pack, so reading
+     * a single level missed packs the game itself still finds.
+     *
+     * A directory that holds a manifest is a pack and is not searched further, which
+     * keeps a pack's own textures and sounds from being mistaken for packs.
+     */
+    private void collectPacks(File directory, ResourcePackItem.PackType type,
+                              ConcurrentHashMap<String, CachedPack> cache,
+                              java.util.Set<String> live, List<ResourcePackItem> out, int depth) {
+        File[] files = directory.listFiles();
+        if (files == null) return;
+        for (File file : files) {
+            if (!ContentFiles.visible(file) || !file.isDirectory()) continue;
+            if (hasManifest(file)) {
+                live.add(file.getAbsolutePath());
+                ResourcePackItem cached = metadata(file, type, cache);
+                if (!cached.isValid()) continue;
+                cached.prepareDisplayStrings();
+                out.add(new ResourcePackItem(cached));
+            } else if (depth < MAX_PACK_DEPTH) {
+                collectPacks(file, type, cache, live, out, depth + 1);
+            }
+        }
+    }
+
+    private static boolean hasManifest(File directory) {
+        return new File(directory, "manifest.json").isFile();
+    }
+
+    /** Drops cached packs that sit under this root but were not found by the last scan. */
     private void prune(ConcurrentHashMap<String, CachedPack> cache, File root, java.util.Set<String> live) {
-        cache.entrySet().removeIf(entry -> java.util.Objects.equals(entry.getValue().item.getFile().getParentFile(), root)
-                && !live.contains(entry.getValue().item.getFile().getAbsolutePath()));
+        String prefix = root.getAbsolutePath() + File.separator;
+        cache.entrySet().removeIf(entry -> {
+            String path = entry.getValue().item.getFile().getAbsolutePath();
+            return path.startsWith(prefix) && !live.contains(path);
+        });
     }
 
     int countPacks(File directory, ResourcePackItem.PackType type) {
-        ConcurrentHashMap<String, CachedPack> cache = metadata;
-        File[] files = directory == null ? null : directory.listFiles();
-        if (files == null) return 0;
-        int count = 0;
-        java.util.Set<String> live = new java.util.HashSet<>();
-        for (File file : files) {
-            if (!ContentFiles.visible(file) || !file.isDirectory()) continue;
-            live.add(file.getAbsolutePath());
-            if (metadata(file, type, cache).isValid()) count++;
-        }
-        prune(cache, directory, live);
-        return count;
+        return getPacks(directory, type).size();
     }
 
     public void importPack(Uri uri, PackOperationCallback callback) {
