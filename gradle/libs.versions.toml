@@ -8,6 +8,7 @@ activityKtx = "1.13.1"
 browser = "1.10.0"
 conscryptAndroid = "2.10.0"
 constraintlayout = "2.2.2"
+documentfile = "1.1.0"
 coreSplashscreen = "1.2.0"
 firebase-bom = "34.14.0"
 firebase-crashlytics-gradle = "3.0.7"
@@ -59,6 +60,7 @@ commons-httpclient = { module = "net.lenni0451.commons:httpclient", version.ref 
 conscrypt-android = { module = "org.conscrypt:conscrypt-android", version.ref = "conscryptAndroid" }
 constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
+androidx-documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfile" }
 espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }

@@ -50,6 +50,7 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     implementation(libs.androidx.sqlite.framework)
+    implementation(libs.androidx.documentfile)
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.annotations)
     implementation(libs.androidx.annotation)

@@ -188,7 +188,7 @@ public class NotificationListenerService extends FirebaseMessagingService {
                 return "";
             }
             try {
-                String token = Tasks.await(FirebaseMessaging.getInstance(app).getToken());
+                String token = Tasks.await(app.get(FirebaseMessaging.class).getToken());
                 if (token != null && !token.isEmpty()) {
                     registrationToken = token;
                     preferences().edit().putString(TOKEN_KEY, token).apply();
