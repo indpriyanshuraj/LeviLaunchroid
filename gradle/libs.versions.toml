@@ -1,5 +1,5 @@
 [versions]
-agp = "9.6.0"
+agp = "9.5.3"
 bedrockConnection = "3.0.0.Beta10-SNAPSHOT"
 espressoCore = "3.7.0"
 appcompat = "1.8.0"
