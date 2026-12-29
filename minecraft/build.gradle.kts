@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
-    kotlin("kapt")
 }
 
 android {
@@ -50,21 +49,17 @@ android {
 dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    kapt(libs.androidx.room.compiler)
     implementation(libs.androidx.sqlite.framework)
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.annotations)
     implementation(libs.androidx.annotation)
     implementation(libs.okhttp)
     implementation(libs.httpclient)
-    implementation(libs.androidx.annotation)
     implementation(libs.firebase.messaging)
-    implementation(libs.firebase.iid)
 
-    implementation(libs.pkix)
+    implementation(libs.bcprov.jdk18on)
 
     implementation(libs.gson)
-    implementation(libs.httpclient)
     implementation(libs.simple.xml) {
         exclude(group = "xpp3", module = "xpp3")
         exclude(group = "stax", module = "stax")
@@ -73,16 +68,11 @@ dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.browser)
 
-    implementation(libs.pkix)
-    implementation(libs.core)
-    implementation(libs.prov)
-    implementation(libs.pkix)
-
     // Architectural Components
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.livedata.ktx)
-    implementation(libs.androidx.lifecycle.extensions)
+    implementation(libs.androidx.lifecycle.process)
     implementation(libs.billing)
     implementation(libs.conscrypt.android)
     implementation(libs.androidx.games.activity)
@@ -90,7 +80,4 @@ dependencies {
     implementation(libs.androidx.preference.ktx)
     implementation(libs.appcompat)
     implementation(libs.material)
-
-    implementation(libs.firebase.messaging)
-    implementation(libs.firebase.iid)
 }

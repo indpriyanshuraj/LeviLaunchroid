@@ -7,9 +7,10 @@ import android.os.Looper;
 
 import androidx.annotation.NonNull;
 
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
-import com.google.firebase.iid.FirebaseInstanceId;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import com.microsoft.xbox.service.notification.NotificationHelper;
@@ -21,6 +22,7 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -186,13 +188,13 @@ public class NotificationListenerService extends FirebaseMessagingService {
                 return "";
             }
             try {
-                String token = FirebaseInstanceId.getInstance(app).getToken(firebaseSenderId, "FCM");
+                String token = Tasks.await(FirebaseMessaging.getInstance(app).getToken());
                 if (token != null && !token.isEmpty()) {
                     registrationToken = token;
                     preferences().edit().putString(TOKEN_KEY, token).apply();
                     return token;
                 }
-            } catch (IOException | RuntimeException error) {
+            } catch (IOException | RuntimeException | InterruptedException | ExecutionException error) {
             }
             return "";
         }

@@ -8,9 +8,9 @@
 -keep,includedescriptorclasses class com.google.android.gms.tasks.** { *; }
 -keep,includedescriptorclasses class com.google.android.gms.drive.** { *; }
 
--keep class org.spongycastle.jcajce.provider.** { *; }
--keep class org.spongycastle.jce.provider.** { *; }
--keep class org.spongycastle.pqc.jcajce.provider.** { *; }
+-keep class org.bouncycastle.jcajce.provider.** { *; }
+-keep class org.bouncycastle.jce.provider.** { *; }
+-keep class org.bouncycastle.pqc.jcajce.provider.** { *; }
 -keep class org.apache.commons.logging.Log { *; }
 -keep class org.apache.commons.logging.LogFactory { *; }
 -keep class org.apache.commons.logging.impl.LogFactoryImpl { *; }

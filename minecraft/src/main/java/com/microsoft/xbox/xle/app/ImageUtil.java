@@ -5,7 +5,6 @@ import android.annotation.SuppressLint;
 import com.microsoft.xboxtcui.XboxTcuiSdk;
 
 import org.jetbrains.annotations.Nullable;
-import org.spongycastle.crypto.tls.CipherSuite;
 
 import java.net.URI;
 
@@ -56,11 +55,11 @@ public class ImageUtil {
     }
 
     public static URI getTiny2X1(URI uri) {
-        return formatURI(uri, CipherSuite.TLS_RSA_WITH_SEED_CBC_SHA, 84);
+        return formatURI(uri, 0x0096, 84);
     }
 
     public static URI getTiny2X1(String str) {
-        return formatString(str, CipherSuite.TLS_RSA_WITH_SEED_CBC_SHA, 84);
+        return formatString(str, 0x0096, 84);
     }
 
     public static URI getSmall(URI uri) {
@@ -89,11 +88,11 @@ public class ImageUtil {
     }
 
     public static URI getSmall2X1(URI uri) {
-        return formatURI(uri, 243, CipherSuite.TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA);
+        return formatURI(uri, 243, 0x0089);
     }
 
     public static URI getSmall2X1(String str) {
-        return formatString(str, 243, CipherSuite.TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA);
+        return formatString(str, 243, 0x0089);
     }
 
     public static URI getMedium(URI uri) {

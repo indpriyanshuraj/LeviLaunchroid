@@ -13,7 +13,6 @@ import com.microsoft.xbox.toolkit.XLERValueHelper;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.spongycastle.asn1.cmp.PKIFailureInfo;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -251,7 +250,7 @@ public class XLEUniversalImageView extends XLEImageView {
         int specMode = View.MeasureSpec.getMode(measureSpec);
         int specSize = View.MeasureSpec.getSize(measureSpec);
         switch (specMode) {
-            case PKIFailureInfo.systemUnavail:
+            case Integer.MIN_VALUE:
                 return Math.min(Math.min(desiredSize, specSize), maxSize);
             case 0:
                 return Math.min(desiredSize, maxSize);

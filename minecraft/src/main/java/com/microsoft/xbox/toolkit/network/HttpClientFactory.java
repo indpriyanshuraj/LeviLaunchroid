@@ -17,7 +17,6 @@ import org.apache.http.params.HttpConnectionParams;
 import org.apache.http.params.HttpParams;
 import org.apache.http.params.HttpProtocolParams;
 import org.apache.http.protocol.HTTP;
-import org.spongycastle.asn1.cmp.PKIFailureInfo;
 
 
 public class HttpClientFactory {
@@ -55,7 +54,7 @@ public class HttpClientFactory {
         }
         HttpConnectionParams.setConnectionTimeout(this.params, 40000);
         HttpConnectionParams.setSoTimeout(this.params, 40000);
-        HttpConnectionParams.setSocketBufferSize(this.params, PKIFailureInfo.certRevoked);
+        HttpConnectionParams.setSocketBufferSize(this.params, 8192);
         ConnManagerParams.setMaxConnectionsPerRoute(this.params, new ConnPerRouteBean(16));
         ConnManagerParams.setMaxTotalConnections(this.params, 32);
         this.connectionManager = new ThreadSafeClientConnManager(this.params, schemeRegistry);

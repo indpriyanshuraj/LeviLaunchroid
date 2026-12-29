@@ -11,8 +11,6 @@ import android.widget.TextView;
 
 import com.mojang.minecraftpe.R;
 
-import org.spongycastle.asn1.cmp.PKIFailureInfo;
-
 
 public class XLECheckBox extends ViewGroup {
     public final CheckBox checkBox;
@@ -109,8 +107,8 @@ public class XLECheckBox extends ViewGroup {
     public void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
         int mode = View.MeasureSpec.getMode(i);
-        int i3 = PKIFailureInfo.systemUnavail;
-        int i4 = mode == 0 ? 0 : PKIFailureInfo.systemUnavail;
+        int i3 = Integer.MIN_VALUE;
+        int i4 = mode == 0 ? 0 : Integer.MIN_VALUE;
         int size2 = View.MeasureSpec.getSize(i2);
         int mode2 = View.MeasureSpec.getMode(i2);
         if (mode2 == 0) {
