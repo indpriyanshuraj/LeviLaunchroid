@@ -323,5 +323,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: LeviLauncher-lint-${{ github.sha }}
-          path: app/build/reports/lint-results-release.*
+          path: |
+            app/build/reports/lint-results-release.*
+            app/lint-baseline.xml
           if-no-files-found: warn
