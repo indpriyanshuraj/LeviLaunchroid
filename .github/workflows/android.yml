@@ -6,9 +6,13 @@ on:
       - "**"
     tags:
       - v*
+    paths-ignore:
+      - "**.md"
   pull_request:
     branches:
       - "**"
+    paths-ignore:
+      - "**.md"
   workflow_dispatch:
 
 jobs:
@@ -150,19 +154,8 @@ jobs:
           java-version: "21"
           distribution: temurin
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
-
-      - name: Accept Licenses
-        run: yes | sdkmanager --licenses
-
-      - name: Install Build Tools 35.0.0
-        run: sdkmanager "build-tools;35.0.0"
-
-      - name: Verify installed SDK Packages
-        run: sdkmanager --list
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Setup Xmake
         uses: xmake-io/github-action-setup-xmake@v1
@@ -176,6 +169,16 @@ jobs:
         with:
           ndk-version: r28c
           link-to-sdk: true
+
+      - name: Install ccache
+        run: sudo apt-get update -qq && sudo apt-get install -y ccache
+
+      - name: Cache ccache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ matrix.lower }}-${{ github.sha }}
+          restore-keys: ccache-${{ matrix.lower }}-
 
       - name: Grant Execute Permission to gradlew
         run: chmod +x ./gradlew
@@ -311,3 +314,14 @@ jobs:
             }]
           }" \
           "$DISCORD_WEBHOOK"
+      - name: Lint release
+        if: env.HAS_GOOGLE_SERVICES == 'true' && matrix.variant == 'Release'
+        run: ./gradlew :app:lintRelease
+
+      - name: Upload lint report
+        if: always() && env.HAS_GOOGLE_SERVICES == 'true' && matrix.variant == 'Release'
+        uses: actions/upload-artifact@v7
+        with:
+          name: LeviLauncher-lint-${{ github.sha }}
+          path: app/build/reports/lint-results-release.*
+          if-no-files-found: warn
