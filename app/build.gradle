@@ -167,9 +167,9 @@ android {
     sourceSets {
         main {
             assets.srcDirs += rootProject.file('resources')
-            java.srcDir drawableIndexDir
+            java.srcDir drawableIndexDir.get().asFile
             if (gxcoreBundle.isPresent()) {
-                jniLibs.setSrcDirs([stagedJniLibraries])
+                jniLibs.setSrcDirs([stagedJniLibraries.get().asFile])
             }
             if (!discordSdkAar.exists()) {
                 java.srcDir 'src/discordStub/java'
