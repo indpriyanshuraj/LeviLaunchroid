@@ -14,6 +14,7 @@ import android.widget.TextView;
 
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.mods.inbuilt.ExternalModBridge;
+import org.levimc.launcher.util.DrawableIndex;
 
 public class ExternalButtonOverlay extends BaseOverlayButton {
     private static final int KEYCAP_NORMAL_BG = 0xFF8B8B8B;
@@ -286,7 +287,7 @@ public class ExternalButtonOverlay extends BaseOverlayButton {
             if (active && resNames.length > 1) {
                 resName = resNames[1];
             }
-            int resId = activity.getResources().getIdentifier(resName, "drawable", activity.getPackageName());
+            int resId = DrawableIndex.id(resName);
             if (resId != 0) {
                 iconView.setImageResource(resId);
                 iconView.setContentDescription(button.displayName);

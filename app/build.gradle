@@ -88,6 +88,46 @@ if (gxcoreBundle.isPresent()) {
     tasks.named('preBuild').configure { dependsOn(stageLauncherJniLibraries) }
 }
 
+def drawableIndexDir = layout.buildDirectory.dir('generated/drawableIndex')
+def drawableIndexNames = file('src/main/res').listFiles()
+        .findAll { it.isDirectory() && it.name.startsWith('drawable') }
+        .collectMany { it.listFiles()*.name }
+        .collect { it.replaceAll(/\.9\.png$/, '').replaceAll(/\.[A-Za-z0-9]+$/, '') }
+        .collect { it.replace('-', '_') }
+        .unique()
+        .sort()
+
+def generateDrawableIndex = tasks.register('generateDrawableIndex') {
+    def outDir = drawableIndexDir
+    inputs.property('names', drawableIndexNames)
+    outputs.dir(outDir)
+    doLast {
+        def target = outDir.get().file('org/levimc/launcher/util/DrawableIndex.java').asFile
+        target.parentFile.mkdirs()
+        def cases = drawableIndexNames.collect { "            case \"${it}\": return R.drawable.${it};" }.join('\n')
+        target.text = """package org.levimc.launcher.util;
+
+import org.levimc.launcher.R;
+
+public final class DrawableIndex {
+    private DrawableIndex() {
+    }
+
+    public static int id(String name) {
+        if (name == null) {
+            return 0;
+        }
+        switch (name) {
+${cases}
+            default:
+                return 0;
+        }
+    }
+}
+"""
+    }
+}
+
 android {
     namespace 'org.levimc.launcher'
     compileSdk 36
@@ -125,6 +165,7 @@ android {
     sourceSets {
         main {
             assets.srcDirs += rootProject.file('resources')
+            java.srcDir drawableIndexDir
             if (gxcoreBundle.isPresent()) {
                 jniLibs.setSrcDirs([stagedJniLibraries])
             }
@@ -136,7 +177,7 @@ android {
     buildTypes {
         release {
             minifyEnabled true
-            shrinkResources false
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             firebaseCrashlytics {
                 mappingFileUploadEnabled true
@@ -169,7 +210,7 @@ android {
         beta {
             initWith release
             minifyEnabled true
-            shrinkResources false
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             firebaseCrashlytics {
                 mappingFileUploadEnabled true
@@ -217,6 +258,8 @@ android {
 
     ndkVersion = "28.2.13676358"
 }
+
+tasks.named('preBuild') { dependsOn(generateDrawableIndex) }
 
 dependencies {
     if (discordSdkAar.exists()) {

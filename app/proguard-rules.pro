@@ -21,7 +21,6 @@
 -keep,includedescriptorclasses class org.levimc.launcher.core.content.nbt.NbtDocument { *; }
 -keep,includedescriptorclasses class org.levimc.launcher.core.content.nbt.NativeNbt { *; }
 -keep,includedescriptorclasses class org.levimc.launcher.core.content.leveldb.WorldDatabase { *; }
--keep class org.levimc.launcher.R$drawable { *; }
 -keep class org.levimc.launcher.** implements android.os.Parcelable {
     public static final android.os.Parcelable$Creator CREATOR;
 }

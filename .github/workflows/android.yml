@@ -205,6 +205,14 @@ jobs:
             app/build/outputs/mapping/release/
           if-no-files-found: error
 
+      - name: Upload native debug symbols
+        if: env.HAS_GOOGLE_SERVICES == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: LeviLauncher-native-symbols-${{ github.sha }}
+          path: app/build/outputs/native-debug-symbols/*/native-debug-symbols.zip
+          if-no-files-found: error
+
       - name: Upload Unsigned Release APK
         if: env.HAS_GOOGLE_SERVICES == 'true'
         uses: actions/upload-artifact@v7
