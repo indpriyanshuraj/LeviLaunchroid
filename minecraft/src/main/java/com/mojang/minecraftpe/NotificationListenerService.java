@@ -20,7 +20,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.IOException;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -194,7 +193,7 @@ public class NotificationListenerService extends FirebaseMessagingService {
                     preferences().edit().putString(TOKEN_KEY, token).apply();
                     return token;
                 }
-            } catch (IOException | RuntimeException | InterruptedException | ExecutionException error) {
+            } catch (InterruptedException | ExecutionException | RuntimeException error) {
             }
             return "";
         }
