@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
 }
@@ -49,12 +48,10 @@ if (curseForgeDebugApiKey.isEmpty() && !System.getenv('CI')) {
 def getGitTag() {
     def tag = "unknown"
     try {
-        def stdout = new ByteArrayOutputStream()
-        exec {
+        def stdout = providers.exec {
             commandLine 'git', 'describe', '--tags', '--abbrev=0'
-            standardOutput = stdout
-        }
-        tag = stdout.toString().trim()
+        }.standardOutput.asText.get()
+        tag = stdout.trim()
         if (tag.startsWith("v")) {
             tag = tag.substring(1)
         }
@@ -93,11 +90,11 @@ if (gxcoreBundle.isPresent()) {
 
 android {
     namespace 'org.levimc.launcher'
-    compileSdkVersion 36
+    compileSdk 36
     defaultConfig {
         applicationId "org.levimc.launcher"
-        minSdkVersion 28
-        targetSdkVersion 35
+        minSdk 28
+        targetSdk 35
         versionCode getVersionCodeByTimestamp()
         versionName getGitTag()
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -187,7 +184,7 @@ android {
         }
 
     }
-    packagingOptions {
+    packaging {
         jniLibs {
             useLegacyPackaging = true
             excludes += ["**/libMediaDecoders_Android.so", "**/libmaesdk.so"]
