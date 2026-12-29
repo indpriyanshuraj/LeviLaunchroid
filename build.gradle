@@ -1,4 +1,16 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Built-in Kotlin on AGP 9.5 brings KGP 2.2.10; play-services-measurement 24.0.0
+        // ships Kotlin metadata 2.4.0, so the compiler has to be at least that new.
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0'
+    }
+}
+
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
